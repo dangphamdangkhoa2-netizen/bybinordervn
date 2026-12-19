@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bybin.order | Quần áo, giày dép, túi xách cho Gen Z</title>
+<meta name="description" content="bybin.order: order quần áo, giày dép, túi xách theo thương hiệu và danh mục. Chọn mẫu, bybin tư vấn size và chốt đơn qua tin nhắn.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;--paper:#fff;--mist:#f1f1f1;--line:#d9d9d9;--mute:#555;
+  --sale:#d30005;--success:#007d48;--warning:#9a6200;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 18px 40px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,.cta :focus-visible,footer :focus-visible{outline-color:var(--paper)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Topbar + header */
+.topbar{background:var(--ink);color:var(--paper);font-size:.82rem}
+.topbar .wrap{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topbar a{text-decoration:none;font-weight:600}
+.topbar a:hover{text-decoration:underline;text-underline-offset:4px}
+.topbar .right{display:flex;gap:18px}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+.logo{font-family:var(--display);font-weight:800;font-size:1rem;text-decoration:none;white-space:nowrap}
+.mainnav{display:flex;align-items:stretch;gap:26px;align-self:stretch}
+.mainnav>a,.mega-trigger{display:flex;align-items:center;text-decoration:none;font-size:.92rem;font-weight:600;background:none;border:0;color:var(--ink)}
+.mainnav>a:hover,.mega-trigger:hover{text-decoration:underline;text-underline-offset:5px}
+.hd-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.icon-btn:hover{background:var(--mist)}
+.count-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-weight:700;font-size:.95rem;padding:13px 25px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.ghost.on-dark{background:transparent;color:var(--paper);border-color:var(--paper)}
+.btn.small{min-height:44px;padding:10px 18px;font-size:.88rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:transparent}
+.burger i{display:block;width:18px;height:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.top.open .burger i:nth-child(2){opacity:0}
+.top.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mega menu */
+.has-mega{position:static;display:flex;align-items:stretch}
+.mega-trigger::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:8px;transition:transform .25s}
+.has-mega.open .mega-trigger::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mega{position:absolute;top:100%;left:0;right:0;width:min(1040px,94vw);margin-inline:auto;padding-top:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s}
+.has-mega.open .mega{opacity:1;visibility:visible;transform:none}
+.mega-panel{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:0;background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.mega-col{padding:18px}
+.mega-col+.mega-col{border-left:1px solid var(--line)}
+.mega-col h3{font-family:var(--display);font-size:.78rem;letter-spacing:.02em;margin-bottom:12px}
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none}
+.brand-grid button,.brand-grid a{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;text-align:left;font-size:.86rem;font-weight:600}
+.brand-grid button:hover,.brand-grid a:hover{background:var(--mist)}
+.brand-grid li.on>button,.brand-grid li.on>a{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.showroom-tag{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.cat-list{display:flex;flex-wrap:wrap;gap:7px}
+.cat-list button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:600;font-size:.9rem}
+.cat-list button:hover,.cat-list button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mega-feature{background:var(--mist);display:flex;flex-direction:column;gap:12px}
+.mega-feature .feature-word{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.05;letter-spacing:-.04em}
+.mega-feature p{color:var(--mute);font-size:.92rem}
+.mega-feature .btn{margin-top:auto;align-self:flex-start}
+
+/* Hero */
+.hero{padding:clamp(22px,4vw,44px) 0 0;overflow:hidden;background:linear-gradient(180deg,var(--mist),var(--paper) 78%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:stretch}
+.hero-copy{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center;min-height:520px}
+.eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--success)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.08;letter-spacing:-.045em;max-width:13ch;text-wrap:balance;text-transform:uppercase}
+.hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero .lead{font-size:1rem;max-width:46ch;margin-top:22px;color:var(--mute);font-weight:500}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-quick span{width:100%;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.hero-usp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.hero-usp div{background:var(--mist);border-radius:16px;padding:13px}
+.hero-usp strong{display:block;font-size:1.15rem;line-height:1.1}
+.hero-usp span{color:var(--mute);font-size:.8rem;font-weight:600}
+.hero-visual{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1.25fr .75fr;gap:14px;min-height:520px}
+.hero-tile{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:28px;padding:24px;text-align:left;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.hero-tile.main{grid-row:span 2;background:var(--ink);color:var(--paper)}
+.hero-tile.main::after{content:"";position:absolute;inset:auto -42% -28% 18%;height:62%;border:2px solid rgba(255,255,255,.38);border-radius:50%}
+.hero-tile .tile-kicker{position:relative;z-index:1;font-size:.76rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.hero-tile .tile-title{position:relative;z-index:1;font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase}
+.hero-tile.small .tile-title{font-size:clamp(1.25rem,2.2vw,1.8rem)}
+.hero-tile .tile-meta{position:relative;z-index:1;color:inherit;opacity:.72;font-weight:600;font-size:.9rem}
+.hero-brands{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.hero-brands span{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:700}
+.hero-tile .tile-go{position:relative;z-index:1;font-weight:900;margin-top:18px}
+.category-rail{display:flex;gap:10px;overflow-x:auto;padding:18px 0 22px;scrollbar-width:none}
+.category-rail::-webkit-scrollbar{display:none}
+.category-rail button{flex:0 0 auto;min-height:52px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:800}
+.category-rail button:hover{background:var(--ink);color:var(--paper)}
+.word{position:relative;margin-top:4px;font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,9vw,6.8rem);line-height:.95;letter-spacing:-.06em;white-space:nowrap;text-align:center;padding-bottom:.05em;user-select:none;overflow:hidden}
+.glass{position:absolute;top:0;bottom:0;left:0;width:26%;transform:translateX(-120%);backdrop-filter:invert(1) blur(3px);-webkit-backdrop-filter:invert(1) blur(3px);background:rgba(255,255,255,.06);border-inline:1px solid rgba(255,255,255,.7);box-shadow:0 0 40px rgba(0,0,0,.25);animation:sweep 5.5s cubic-bezier(.65,0,.35,1) infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(480%)}}
+.strip{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:15px 0}
+.strip-track{display:inline-block;padding-left:100%;animation:run 28s linear infinite;font-family:var(--display);font-weight:500;font-size:.85rem}
+.strip span{margin-right:48px}
+@keyframes run{to{transform:translateX(-100%)}}
+
+/* Sections */
+section{padding:clamp(60px,8vw,104px) 0;scroll-margin-top:76px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+.sub{color:var(--mute);margin-top:14px;max-width:52ch}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Catalog */
+.catalog{background:var(--mist);border-block:1px solid var(--line)}
+.toolbar{background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:18px;margin-bottom:18px}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+.search-box{position:relative}
+.search-box input{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:999px;padding:12px 20px;background:var(--paper);color:var(--ink)}
+.search-box input::placeholder{color:#777}
+.suggestions{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:none}
+.suggestions.open{display:block}
+.suggestions button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border:0;border-radius:12px;background:transparent;text-align:left}
+.suggestions button:hover{background:var(--mist)}
+.suggestions small{color:var(--mute)}
+.hot-keys{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.hot-keys span{font-size:.85rem;color:var(--mute);font-weight:600}
+.chip{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:600;font-size:.9rem}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.filter-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.sort-wrap{display:flex;align-items:center;gap:9px}
+.sort-wrap label{font-weight:700;font-size:.9rem}
+.sort-wrap select{min-height:44px;border:2px solid var(--ink);border-radius:999px;padding:8px 36px 8px 15px;background:var(--paper);font-weight:600}
+.active-filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.active-filters:empty{display:none}
+.active-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 8px 5px 13px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.86rem;font-weight:700}
+.active-chip button{width:28px;height:28px;border-radius:50%;border:1px solid var(--paper);background:transparent;color:var(--paper);line-height:1}
+.result-meta{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:20px 0 16px;color:var(--mute)}
+.result-meta strong{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.pcard{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--paper);transition:transform .25s}
+.pcard:hover{transform:translateY(-3px)}
+.pcover{position:relative;aspect-ratio:4/5;background:var(--ink);color:var(--paper);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;text-align:left;border:0;width:100%}
+.pcover::after{content:"";position:absolute;inset:auto -30% -45% 35%;height:70%;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.pcover.light{background:var(--paper);color:var(--ink)}
+.pcover.light::after{border-color:rgba(0,0,0,.18)}
+.pcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{align-self:flex-start;position:relative;z-index:1;border:1px solid currentColor;border-radius:999px;padding:5px 10px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(127,127,127,.12)}
+.cover-brand{position:relative;z-index:1;font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,3vw,2rem);line-height:1.05;letter-spacing:-.04em;overflow-wrap:anywhere}
+.cover-cat{position:relative;z-index:1;font-weight:700}
+.pbody{padding:16px;display:flex;flex-direction:column;flex:1}
+.pbrand{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.pname{font-size:1rem;font-weight:800;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcode,.pstatus{color:var(--mute);font-size:.86rem;margin-top:4px}
+.pstatus strong{color:var(--warning)}
+.pprice{font-family:var(--display);font-weight:500;font-size:.95rem;margin-top:12px;font-variant-numeric:tabular-nums}
+.card-actions{display:grid;grid-template-columns:1fr 44px;gap:8px;margin-top:auto;padding-top:16px}
+.wish-btn{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);font-size:1.05rem;line-height:1}
+.wish-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.empty{grid-column:1/-1;background:var(--paper);border:2px dashed var(--ink);border-radius:24px;padding:34px;text-align:center}
+.empty h3{font-family:var(--display);font-size:1.25rem;margin-bottom:10px}
+.empty p{color:var(--mute);max-width:48ch;margin:0 auto 20px}
+.load-wrap{text-align:center;margin-top:28px}
+.progress{height:8px;border:1px solid var(--ink);border-radius:999px;overflow:hidden;max-width:320px;margin:12px auto 0;background:var(--paper)}
+.progress i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.load-note{color:var(--mute);font-size:.88rem;margin-top:8px}
+
+/* Benefits / tiles / steps */
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:27px 0;border-bottom:1px solid var(--line)}
+.row h3{font-family:var(--display);font-weight:500;font-size:1rem}
+.row p{color:var(--mute)}
+.feat{background:var(--mist)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{min-height:320px;padding:28px;border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);border:2px solid var(--ink);text-align:left;color:var(--ink)}
+.tile.dark{background:var(--ink);color:var(--paper)}
+.tile h3{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.tile ul{list-style:none;margin-top:14px}
+.tile li{padding:9px 0;border-top:1px solid currentColor;opacity:.9;font-size:.95rem}
+.tile .go{font-weight:800;margin-top:24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border:2px solid var(--ink);border-radius:24px;padding:24px;background:var(--paper)}
+.step .num{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;opacity:.18}
+.step h3{font-size:1.05rem;margin:18px 0 8px}
+.step p{color:var(--mute);font-size:.94rem}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.perks span{padding:10px 17px;border:2px solid var(--ink);border-radius:999px;font-weight:600;background:var(--paper);font-size:.92rem}
+
+/* CTA / FAQ / footer */
+.cta{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;text-align:center}
+.cta h2{margin-inline:auto;max-width:17ch}
+.cta p{margin:18px auto 0;color:#c9c9c9;max-width:44ch}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.glass2{position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-150%) skewX(-20deg);animation:sweep2 7s ease-in-out infinite;pointer-events:none}
+@keyframes sweep2{0%{transform:translateX(-150%) skewX(-20deg)}60%,100%{transform:translateX(560%) skewX(-20deg)}}
+.cta .wrap{position:relative}
+.faq-list{max-width:820px;border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;padding:18px 44px 18px 0;font-weight:800;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;transition:transform .25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 0 22px;color:var(--mute);max-width:66ch}
+footer{background:var(--ink);color:var(--paper);padding:54px 0 34px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer .logo{font-size:1.25rem}
+footer p,footer a{color:#c9c9c9}
+footer h3{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{border-top:1px solid #333;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#aaa;font-size:.88rem}
+
+/* Drawer + modal + toast */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;z-index:70;width:min(430px,94vw);height:100dvh;background:var(--paper);border-left:2px solid var(--ink);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-bottom:2px solid var(--ink)}
+.drawer-head h2{font-size:1.25rem}
+.drawer-body{overflow-y:auto;padding:18px 20px;flex:1}
+.drawer-foot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.wish-item{display:grid;grid-template-columns:64px 1fr auto;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.wish-thumb{aspect-ratio:4/5;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;padding:6px;text-align:center;overflow:hidden}
+.wish-item h3{font-size:.95rem;line-height:1.35}
+.wish-item p{color:var(--mute);font-size:.84rem}
+.remove-btn{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 13px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-card{position:relative;width:min(920px,100%);max-height:92dvh;overflow-y:auto;background:var(--paper);border:2px solid var(--ink);border-radius:28px;box-shadow:var(--shadow)}
+.modal-grid{display:grid;grid-template-columns:.9fr 1.1fr}
+.modal-cover{min-height:560px;background:var(--ink);color:var(--paper);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.modal-cover::after{content:"";position:absolute;inset:auto -35% -42% 30%;height:68%;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.modal-cover .cover-brand{font-size:clamp(2rem,5vw,3.6rem)}
+.modal-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-cover.has-image::after{display:none}
+.modal-cover.has-image .cover-brand,.modal-cover.has-image .cover-cat{display:none}
+.thumb-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.thumb-btn{width:64px;height:80px;border:2px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:var(--mist)}
+.thumb-btn[aria-pressed="true"]{border-color:var(--ink)}
+.thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-body{padding:30px}
+.modal-close{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:1.25rem;line-height:1}
+.modal-body h2{font-size:clamp(1.45rem,3vw,2.2rem);max-width:16ch}
+.modal-meta{color:var(--mute);margin-top:10px}
+.option-label{font-weight:800;margin:24px 0 9px}
+.size-row{display:flex;flex-wrap:wrap;gap:8px}
+.size-btn{min-width:52px;min-height:44px;padding:0 15px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:800}
+.size-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.message-box{margin-top:24px;background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:16px;white-space:pre-wrap;font-size:.92rem}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.modal-actions .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,90px);background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:var(--shadow);transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.mobile-bar{display:none}
+
+@media (max-width:1020px){
+  .mainnav{gap:18px}
+  .mega-panel{grid-template-columns:1fr .8fr}
+  .mega-feature{display:none}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .topbar .right a:first-child{display:none}
+  .mainnav{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 64px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:8px 4% 18px}
+  .top.open .mainnav{display:flex}
+  .mainnav>a,.mega-trigger{min-height:52px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:1rem;width:100%}
+  .has-mega{display:block}
+  .mega{position:static;width:auto;padding:0;opacity:1;visibility:visible;transform:none;display:none}
+  .has-mega.open .mega{display:block}
+  .mega-panel{display:block;border:0;border-radius:0;box-shadow:none}
+  .mega-col{padding:14px 0}
+  .mega-col+.mega-col{border-left:0;border-top:1px solid var(--line)}
+  .brand-grid{grid-template-columns:1fr}
+  .burger{display:inline-flex}
+  .hd-actions .btn{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{min-height:auto}
+  .hero-visual{min-height:460px}
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:250px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .filter-grid{grid-template-columns:1fr}
+  .sort-wrap{justify-content:space-between}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-cover{min-height:300px}
+  .mobile-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:999px;box-shadow:var(--shadow);overflow:hidden}
+  .mobile-bar a,.mobile-bar button{min-height:52px;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--paper);border:0;text-decoration:none;font-size:.82rem;font-weight:800}
+  body{padding-bottom:76px}
+  .toast{bottom:82px}
+}
+@media (max-width:560px){
+  .topbar{font-size:.76rem}
+  .hero-copy{padding:24px 20px;border-radius:22px}
+  .hero .actions .btn{flex:1 1 140px}
+  .hero-usp{grid-template-columns:repeat(3,1fr);gap:8px}
+  .hero-usp div{padding:10px}
+  .hero-usp strong{font-size:1rem}
+  .hero-usp span{font-size:.72rem}
+  .hero-visual{grid-template-columns:1.08fr .92fr;min-height:380px;gap:10px}
+  .hero-tile{padding:16px;border-radius:22px}
+  .hero-tile .tile-title{font-size:1.32rem}
+  .hero-tile.small .tile-title{font-size:1.12rem}
+  .hero-brands{gap:5px;margin-top:14px}
+  .hero-brands span{padding:4px 8px;font-size:.7rem}
+  .search-row{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pbody{padding:12px}
+  .card-actions{grid-template-columns:1fr}
+  .wish-btn{width:100%;border-radius:999px}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .modal-actions{grid-template-columns:1fr}
+  .section-head{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .glass,.glass2{display:none}
+  .strip-track{animation:none;padding-left:0}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Order qua Instagram/Facebook · Tư vấn size trước khi chốt</span>
+    <div class="right">
+      <a href="#cach-order">Cách order</a>
+      <a href="#faq">Hỏi đáp</a>
+    </div>
+  </div>
+</div>
+
+<header class="top" id="siteHeader">
+  <div class="wrap">
+    <a class="logo" href="#top" translate="no">bybin.order</a>
+    <nav class="mainnav" id="mainNav" aria-label="Menu chính">
+      <a href="#catalog" data-nav="new">Mới về</a>
+      <div class="has-mega" id="megaWrap">
+        <button class="mega-trigger" id="megaTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="megaMenu">Thương hiệu</button>
+        <div class="mega" id="megaMenu">
+          <div class="mega-panel">
+            <div class="mega-col">
+              <h3>17 thương hiệu</h3>
+              <ul class="brand-grid" id="brandGrid"></ul>
+            </div>
+            <div class="mega-col">
+              <h3 id="megaCatTitle">Danh mục</h3>
+              <div class="cat-list" id="megaCats"></div>
+            </div>
+            <div class="mega-col mega-feature">
+              <span class="badge">Đợt order</span>
+              <div class="feature-word" id="megaFeatureBrand">Chọn hãng. Chọn gu.</div>
+              <p id="megaFeatureText">81 mẫu từ Drive đã được phân loại theo hãng và kiểu áo. Chọn danh mục để xem ảnh thật và nhắn đúng mã.</p>
+              <button class="btn small" type="button" id="megaAskBtn">Nhắn hỏi đợt order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#catalog" data-nav="all">Tất cả</a>
+      <a href="#cach-order">Cách order</a>
+      <a href="#faq">Thông tin</a>
+    </nav>
+    <div class="hd-actions">
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="Tìm kiếm">⌕</button>
+      <button class="icon-btn" id="wishBtn" type="button" aria-label="Danh sách muốn order">♡<span class="count-badge" id="wishCount">0</span></button>
+      <a class="btn small" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn đặt</a>
+      <button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Đợt order đang mở tư vấn</span>
+          <h1>Mặc đẹp là chuyện của bạn. <em>Order</em> là chuyện của bybin.</h1>
+          <p class="lead">Quần áo, giày dép, túi xách theo thương hiệu và danh mục. Chọn nhóm đồ bạn cần, bybin kiểm tra mẫu, tư vấn size và báo giá rõ trước khi chốt.</p>
+          <div class="actions">
+            <a class="btn" href="#catalog">Xem catalog</a>
+            <a class="btn ghost" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn order</a>
+          </div>
+          <div class="hero-quick" aria-label="Danh mục được hỏi nhiều">
+            <span>Đang được hỏi nhiều</span>
+            <button class="chip" type="button" data-hero-cat="Áo hoodie">Áo hoodie</button>
+            <button class="chip" type="button" data-hero-cat="Áo thun">Áo thun</button>
+            <button class="chip" type="button" data-hero-cat="Túi nữ">Túi nữ</button>
+            <button class="chip" type="button" data-hero-brand="Chrome Hearts">Chrome Hearts</button>
+          </div>
+          <div class="hero-usp" aria-label="Thông tin nhanh">
+            <div><strong>81 mẫu</strong><span>đã lên catalog</span></div>
+            <div><strong>11 hãng</strong><span>có ảnh thật</span></div>
+            <div><strong>2 kênh</strong><span>Instagram/Facebook</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Nhóm order nổi bật">
+          <button class="hero-tile main" type="button" data-hero-brand="Stüssy">
+            <span class="tile-kicker">Showroom nổi bật</span>
+            <span>
+              <span class="tile-title">Stüssy<br>Chrome Hearts<br>Ralph Lauren</span>
+              <span class="hero-brands"><span>Áo thun</span><span>Hoodie</span><span>Áo khoác</span><span>Quần</span></span>
+              <span class="tile-go">Xem hãng nổi bật →</span>
+            </span>
+          </button>
+          <button class="hero-tile small" type="button" data-hero-cat="Áo hoodie">
+            <span class="tile-kicker">Danh mục</span>
+            <span><span class="tile-title">Áo hoodie</span><br><span class="tile-meta">Form rộng, dễ phối</span><br><span class="tile-go">Lọc ngay →</span></span>
+          </button>
+          <button class="hero-tile small" type="button" data-hero-cat="Túi nữ">
+            <span class="tile-kicker">Danh mục</span>
+            <span><span class="tile-title">Túi nữ</span><br><span class="tile-meta">Tote, đeo chéo, balo mini</span><br><span class="tile-go">Lọc ngay →</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="category-rail" aria-label="Tất cả danh mục">
+        <button type="button" data-hero-cat="Áo thun">Áo thun</button>
+        <button type="button" data-hero-cat="Áo polo">Áo polo</button>
+        <button type="button" data-hero-cat="Áo khoác">Áo khoác</button>
+        <button type="button" data-hero-cat="Áo hoodie">Áo hoodie</button>
+        <button type="button" data-hero-cat="Quần">Quần</button>
+        <button type="button" data-hero-cat="Áo sweatshirt">Áo sweatshirt</button>
+        <button type="button" data-hero-cat="Áo sơ mi">Áo sơ mi</button>
+        <button type="button" data-hero-cat="Áo len">Áo len</button>
+        <button type="button" data-hero-cat="Túi nữ">Túi nữ</button>
+      </div>
+      <div class="word" aria-hidden="true">bybin.order<span class="glass"></span></div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true"><div class="strip-track">
+    <span>Áo thun</span><span>Hoodie</span><span>Quần jeans</span><span>Sneaker</span><span>Boots</span><span>Tote bag</span><span>Túi đeo chéo</span><span>Balo mini</span><span>Áo khoác</span><span>Váy</span>
+  </div></div>
+
+  <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="catalogTitle">Catalog order</h2>
+          <p class="sub">81 mẫu ảnh thật đã được sắp xếp theo thương hiệu và kiểu áo. Bấm vào mẫu để xem thêm ảnh, chọn size và sao chép tin nhắn kèm mã sản phẩm.</p>
+        </div>
+        <a class="btn ghost" href="#cach-order">Xem cách order</a>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="search-row">
+          <div class="search-box">
+            <label class="sr-only" for="searchInput">Tìm thương hiệu hoặc danh mục</label>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Tìm Gucci, áo hoodie, túi nữ…">
+            <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
+          </div>
+          <button class="btn" id="searchSubmit" type="button">Tìm kiếm</button>
+        </div>
+        <div class="hot-keys" aria-label="Từ khóa phổ biến">
+          <span>Hay tìm:</span>
+          <button class="chip" type="button" data-hot="Chrome Hearts">Chrome Hearts</button>
+          <button class="chip" type="button" data-hot="Áo hoodie">Áo hoodie</button>
+          <button class="chip" type="button" data-hot="Stüssy">Stüssy</button>
+          <button class="chip" type="button" data-hot="Túi nữ">Túi nữ</button>
+        </div>
+        <div class="filter-grid">
+          <div>
+            <div class="filter-label">Danh mục</div>
+            <div class="chip-row" id="catFilters"></div>
+          </div>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sắp xếp</label>
+            <select id="sortSelect">
+              <option value="featured">Nổi bật</option>
+              <option value="brand-az">Thương hiệu A–Z</option>
+              <option value="brand-za">Thương hiệu Z–A</option>
+              <option value="showroom">Showroom trước</option>
+            </select>
+          </div>
+        </div>
+        <div class="active-filters" id="activeFilters" aria-label="Bộ lọc đang chọn"></div>
+      </div>
+
+      <div class="result-meta">
+        <p id="resultText" aria-live="polite"><strong>17 đầu mối order</strong></p>
+        <p id="resultHint">81 mẫu · giá báo khi nhắn</p>
+      </div>
+      <div class="pgrid" id="productGrid"></div>
+      <div class="load-wrap" id="loadWrap">
+        <button class="btn ghost" id="loadMoreBtn" type="button">Xem thêm</button>
+        <div class="progress" aria-hidden="true"><i id="loadProgress"></i></div>
+        <p class="load-note" id="loadNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="loi-ich" aria-labelledby="benefitTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="benefitTitle">Mua sắm gọn như một tin nhắn</h2>
+          <p class="sub">Không cần lục từng trang, không cần đoán size. Bạn chọn hãng và nhóm đồ, bybin lo phần kiểm tra mẫu, giá và size.</p>
+        </div>
+      </div>
+      <div class="rows reveal">
+        <div class="row"><h3>Chọn đồ hợp gu</h3><p>Mẫu mới được cập nhật theo xu hướng đang được bạn trẻ mặc ngoài đường và trên mạng.</p></div>
+        <div class="row"><h3>Giá báo rõ trước khi chốt</h3><p>Giá, cọc và thời gian dự kiến được xác nhận trong cuộc trò chuyện trước khi bạn quyết định đặt.</p></div>
+        <div class="row"><h3>Tư vấn size và phối đồ</h3><p>Gửi chiều cao, cân nặng và form bạn thích. Bạn nhận gợi ý size và cách phối trước khi chốt.</p></div>
+        <div class="row"><h3>Giao hàng và đổi size</h3><p>Đóng gói gọn gàng, báo mã vận đơn khi gửi. Điều kiện đổi size được xác nhận rõ theo từng mẫu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat" id="nhom-chinh" aria-labelledby="groupTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="groupTitle">Một tủ đồ, ba nhóm chính</h2>
+          <p class="sub">Từ đồ đi học đến đồ đi chơi. Chọn nhóm bạn đang cần để lọc catalog ngay.</p>
+        </div>
+      </div>
+      <div class="tiles reveal">
+        <button class="tile" type="button" data-group-cat="Áo thun">
+          <div><h3>Quần áo</h3><ul><li>Áo thun, sơ mi, polo</li><li>Hoodie, áo khoác</li><li>Quần jeans, quần ống rộng</li><li>Váy, chân váy</li></ul></div>
+          <span class="go">Xem quần áo →</span>
+        </button>
+        <button class="tile dark" type="button" data-group-query="giày">
+          <div><h3>Giày dép</h3><ul><li>Sneaker đế dày</li><li>Giày thể thao</li><li>Boots, loafer</li><li>Sandal, dép quai</li></ul></div>
+          <span class="go">Nhắn hỏi giày dép →</span>
+        </button>
+        <button class="tile" type="button" data-group-cat="Túi nữ">
+          <div><h3>Túi xách</h3><ul><li>Tote bag đi học</li><li>Túi đeo chéo</li><li>Balo mini</li><li>Phụ kiện, ví</li></ul></div>
+          <span class="go">Xem túi nữ →</span>
+        </button>
+      </div>
+      <div class="perks reveal" aria-label="Lợi ích">
+        <span>Đặt qua tin nhắn</span><span>Tư vấn size</span><span>Ảnh thật, mô tả rõ</span><span>Hỗ trợ đổi size</span><span>Combo phối sẵn</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="cach-order" aria-labelledby="orderTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="orderTitle">Cách order trong bốn bước</h2>
+          <p class="sub">Luồng được rút ngắn tới cuộc trò chuyện, nhưng thông tin sản phẩm không bị thất lạc giữa đường.</p>
+        </div>
+      </div>
+      <div class="steps reveal">
+        <article class="step"><div class="num">01</div><h3>Chọn hãng và nhóm đồ</h3><p>Dùng menu, tìm kiếm hoặc bộ lọc để tới đúng thương hiệu và danh mục.</p></article>
+        <article class="step"><div class="num">02</div><h3>Thêm vào danh sách</h3><p>Lưu các đầu mối muốn hỏi, chọn size dự kiến và xem nội dung tin nhắn mẫu.</p></article>
+        <article class="step"><div class="num">03</div><h3>Nhắn Instagram/Facebook</h3><p>Nội dung được sao chép sẵn gồm hãng, danh mục, size và yêu cầu kiểm tra mẫu.</p></article>
+        <article class="step"><div class="num">04</div><h3>Xác nhận rồi chốt</h3><p>Bybin báo mẫu, giá, cọc, thời gian dự kiến và điều kiện đổi size trước khi chốt.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta dark" id="order" aria-labelledby="ctaTitle">
+    <span class="glass2" aria-hidden="true"></span>
+    <div class="wrap reveal">
+      <h2 id="ctaTitle">Chọn món đầu tiên của bạn</h2>
+      <p>Nhắn bybin.order thương hiệu, danh mục, size và màu bạn thích. Bạn nhận báo giá và thời gian giao ngay trong cuộc trò chuyện.</p>
+      <div class="actions">
+        <a class="btn light" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn trên Instagram</a>
+        <a class="btn ghost on-dark" href="https://www.facebook.com/bybin.order" target="_blank" rel="noopener">Nhắn trên Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="faqTitle">Câu hỏi hay gặp</h2>
+          <p class="sub">Những điều cần rõ trước khi bạn nhắn đặt.</p>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>Tôi đặt hàng bằng cách nào?</summary><p>Nhắn thương hiệu, danh mục hoặc tên sản phẩm, size, màu và địa chỉ nhận. Bybin xác nhận mẫu, giá, phí ship và chốt đơn cho bạn.</p></details>
+        <details><summary>Làm sao để chọn đúng size?</summary><p>Bạn gửi chiều cao và cân nặng, bybin gợi ý size phù hợp theo từng món. Mỗi mẫu có bảng size riêng.</p></details>
+        <details><summary>Thanh toán thế nào?</summary><p>Bạn có thể chuyển khoản hoặc thanh toán khi nhận hàng. Cách thanh toán và mức cọc được xác nhận khi chốt đơn.</p></details>
+        <details><summary>Bao lâu thì tôi nhận được hàng?</summary><p>Hàng có sẵn được gửi trong thời gian ngắn. Hàng order cần thêm thời gian, và bạn sẽ được báo thời gian dự kiến trước khi đặt.</p></details>
+        <details><summary>Nếu không vừa thì sao?</summary><p>Bạn nhắn trong thời gian quy định để đổi size, với điều kiện sản phẩm còn nguyên tem và chưa qua sử dụng.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top" translate="no">bybin.order</a>
+        <p style="margin-top:14px;max-width:34ch">Quần áo, giày dép, túi xách cho Gen Z. Chọn hãng, chọn gu, nhắn bybin kiểm tra mẫu và size.</p>
+      </div>
+      <div>
+        <h3>Khám phá</h3>
+        <ul>
+          <li><a href="#catalog">Catalog order</a></li>
+          <li><a href="#nhom-chinh">Ba nhóm chính</a></li>
+          <li><a href="#loi-ich">Lợi ích</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hỗ trợ</h3>
+        <ul>
+          <li><a href="#cach-order">Cách order</a></li>
+          <li><a href="#faq">Hỏi đáp</a></li>
+          <li><a href="#catalog">Tìm thương hiệu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nhắn đặt</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/bybin.order" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> bybin.order</span>
+      <span>Giá, cọc và thời gian hàng về được xác nhận trước khi chốt.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Điều hướng nhanh">
+  <a href="#top">Trang chủ</a>
+  <a href="#catalog">Catalog</a>
+  <button type="button" id="mobileWishBtn">Muốn order</button>
+  <a href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn đặt</a>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="wishDrawer" aria-labelledby="wishTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="wishTitle">Danh sách muốn order</h2>
+    <button class="icon-btn" id="wishClose" type="button" aria-label="Đóng danh sách">×</button>
+  </div>
+  <div class="drawer-body" id="wishBody"></div>
+  <div class="drawer-foot">
+    <button class="btn" id="copyWishBtn" type="button">Sao chép nội dung nhắn</button>
+    <a class="btn ghost" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Mở Instagram</a>
+    <button class="btn ghost" id="clearWishBtn" type="button">Xóa danh sách</button>
+  </div>
+</aside>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="detailClose" type="button" aria-label="Đóng chi tiết">×</button>
+    <div class="modal-grid">
+      <div class="modal-cover" id="detailCover"><img id="detailImage" alt="" hidden>
+        <span class="badge" id="detailBadge">Đầu mối order</span>
+        <div>
+          <div class="cover-brand" id="detailCoverBrand">bybin.order</div>
+          <p class="cover-cat" id="detailCoverCat">Danh mục</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="pbrand" id="detailBrand">Thương hiệu</p>
+        <h2 id="detailTitle">Chi tiết</h2>
+        <p class="modal-meta" id="detailMeta"></p><div class="thumb-row" id="detailThumbs" aria-label="Ảnh sản phẩm"></div>
+        <div class="option-label">Danh mục muốn hỏi</div>
+        <div class="size-row" id="detailCats"></div>
+        <div class="option-label">Size dự kiến</div>
+        <div class="size-row" id="detailSizes"></div>
+        <div class="option-label">Nội dung tin nhắn mẫu</div>
+        <div class="message-box" id="detailMessage"></div>
+        <div class="modal-actions">
+          <button class="btn" id="detailCopyBtn" type="button">Sao chép tin nhắn</button>
+          <a class="btn ghost" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Mở Instagram</a>
+          <button class="btn ghost" id="detailWishBtn" type="button">Thêm vào danh sách</button>
+          <a class="btn ghost" href="https://www.facebook.com/bybin.order" target="_blank" rel="noopener">Mở Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== DỮ LIỆU TỪ FILE GỐC =====
+   products đang rỗng trong file được cung cấp. Khi có mẫu thật, thêm object dạng:
+   { brand:"Gucci", category:"Áo thun", name:"Tên sản phẩm", code:"GC001",
+     price:1200000, image:"link-anh.jpg", status:"Còn slot" }
+   Trang sẽ tự render card sản phẩm thay cho card đầu mối order. */
+const PRODUCTS = [{"brand": "Chrome Hearts", "category": "Áo sweatshirt", "name": "Chrome Hearts sweatshirt", "code": "BB001", "price": null, "image": "assets/products/bb001-1.webp", "gallery": ["assets/products/bb001-1.webp", "assets/products/bb001-2.webp", "assets/products/bb001-3.webp", "assets/products/bb001-4.webp"], "status": "Đang nhận order"}, {"brand": "Chrome Hearts", "category": "Áo sơ mi", "name": "Chrome Hearts sơ mi", "code": "BB002", "price": null, "image": "assets/products/bb002-1.webp", "gallery": ["assets/products/bb002-1.webp", "assets/products/bb002-2.webp", "assets/products/bb002-3.webp", "assets/products/bb002-4.webp"], "status": "Đang nhận order"}, {"brand": "Chrome Hearts", "category": "Áo sweatshirt", "name": "Chrome Hearts áo sweatshirt", "code": "BB003", "price": null, "image": "assets/products/bb003-1.webp", "gallery": ["assets/products/bb003-1.webp", "assets/products/bb003-2.webp", "assets/products/bb003-3.webp", "assets/products/bb003-4.webp"], "status": "Đang nhận order"}, {"brand": "Chrome Hearts", "category": "Áo hoodie", "name": "Chrome Hearts áo hoodie", "code": "BB004", "price": null, "image": "assets/products/bb004-1.webp", "gallery": ["assets/products/bb004-1.webp", "assets/products/bb004-2.webp", "assets/products/bb004-3.webp", "assets/products/bb004-4.webp"], "status": "Đang nhận order"}, {"brand": "Calvin Klein", "category": "Áo khoác", "name": "Calvin Klein áo khoác", "code": "BB005", "price": null, "image": "assets/products/bb005-1.webp", "gallery": ["assets/products/bb005-1.webp", "assets/products/bb005-2.webp", "assets/products/bb005-3.webp", "assets/products/bb005-4.webp"], "status": "Đang nhận order"}, {"brand": "Calvin Klein", "category": "Quần", "name": "Calvin Klein quần", "code": "BB006", "price": null, "image": "assets/products/bb006-1.webp", "gallery": ["assets/products/bb006-1.webp", "assets/products/bb006-2.webp", "assets/products/bb006-3.webp", "assets/products/bb006-4.webp"], "status": "Đang nhận order"}, {"brand": "Calvin Klein", "category": "Áo sweatshirt", "name": "Calvin Klein sweatshirt", "code": "BB007", "price": null, "image": "assets/products/bb007-1.webp", "gallery": ["assets/products/bb007-1.webp", "assets/products/bb007-2.webp", "assets/products/bb007-3.webp", "assets/products/bb007-4.webp"], "status": "Đang nhận order"}, {"brand": "Calvin Klein", "category": "Áo khoác", "name": "Calvin Klein vintage", "code": "BB008", "price": null, "image": "assets/products/bb008-1.webp", "gallery": ["assets/products/bb008-1.webp", "assets/products/bb008-2.webp", "assets/products/bb008-3.webp", "assets/products/bb008-4.webp"], "status": "Đang nhận order"}, {"brand": "Acne Studios", "category": "Áo khoác", "name": "Acne Studios áo khoác", "code": "BB009", "price": null, "image": "assets/products/bb009-1.webp", "gallery": ["assets/products/bb009-1.webp", "assets/products/bb009-2.webp", "assets/products/bb009-3.webp", "assets/products/bb009-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas áo khoác", "code": "BB010", "price": null, "image": "assets/products/bb010-1.webp", "gallery": ["assets/products/bb010-1.webp", "assets/products/bb010-2.webp", "assets/products/bb010-3.webp", "assets/products/bb010-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas 2 màu trắng đen", "code": "BB011", "price": null, "image": "assets/products/bb011-1.webp", "gallery": ["assets/products/bb011-1.webp", "assets/products/bb011-2.webp", "assets/products/bb011-3.webp", "assets/products/bb011-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas 3 sọc", "code": "BB012", "price": null, "image": "assets/products/bb012-1.webp", "gallery": ["assets/products/bb012-1.webp", "assets/products/bb012-2.webp", "assets/products/bb012-3.webp", "assets/products/bb012-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo polo", "name": "Adidas 4 màu có cổ", "code": "BB013", "price": null, "image": "assets/products/bb013-1.webp", "gallery": ["assets/products/bb013-1.webp", "assets/products/bb013-2.webp", "assets/products/bb013-3.webp", "assets/products/bb013-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo thun", "name": "Adidas Argentina", "code": "BB014", "price": null, "image": "assets/products/bb014-1.webp", "gallery": ["assets/products/bb014-1.webp", "assets/products/bb014-2.webp", "assets/products/bb014-3.webp", "assets/products/bb014-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas boxy fit", "code": "BB015", "price": null, "image": "assets/products/bb015-1.webp", "gallery": ["assets/products/bb015-1.webp", "assets/products/bb015-2.webp", "assets/products/bb015-3.webp", "assets/products/bb015-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo sweatshirt", "name": "Adidas bánh bèo", "code": "BB016", "price": null, "image": "assets/products/bb016-1.webp", "gallery": ["assets/products/bb016-1.webp", "assets/products/bb016-2.webp", "assets/products/bb016-3.webp", "assets/products/bb016-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas bản nữ", "code": "BB017", "price": null, "image": "assets/products/bb017-1.webp", "gallery": ["assets/products/bb017-1.webp", "assets/products/bb017-2.webp", "assets/products/bb017-3.webp", "assets/products/bb017-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas bản nữ sweatshirt", "code": "BB018", "price": null, "image": "assets/products/bb018-1.webp", "gallery": ["assets/products/bb018-1.webp", "assets/products/bb018-2.webp", "assets/products/bb018-3.webp", "assets/products/bb018-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas che zip", "code": "BB019", "price": null, "image": "assets/products/bb019-1.webp", "gallery": ["assets/products/bb019-1.webp", "assets/products/bb019-2.webp", "assets/products/bb019-3.webp", "assets/products/bb019-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas China", "code": "BB020", "price": null, "image": "assets/products/bb020-1.webp", "gallery": ["assets/products/bb020-1.webp", "assets/products/bb020-2.webp", "assets/products/bb020-3.webp", "assets/products/bb020-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo polo", "name": "Adidas có cổ tay dài", "code": "BB021", "price": null, "image": "assets/products/bb021-1.webp", "gallery": ["assets/products/bb021-1.webp", "assets/products/bb021-2.webp", "assets/products/bb021-3.webp", "assets/products/bb021-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas denim", "code": "BB022", "price": null, "image": "assets/products/bb022-1.webp", "gallery": ["assets/products/bb022-1.webp", "assets/products/bb022-2.webp", "assets/products/bb022-3.webp", "assets/products/bb022-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo polo", "name": "Adidas good boy", "code": "BB023", "price": null, "image": "assets/products/bb023-1.webp", "gallery": ["assets/products/bb023-1.webp", "assets/products/bb023-2.webp", "assets/products/bb023-3.webp", "assets/products/bb023-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo hoodie", "name": "Adidas hoodie", "code": "BB024", "price": null, "image": "assets/products/bb024-1.webp", "gallery": ["assets/products/bb024-1.webp", "assets/products/bb024-2.webp", "assets/products/bb024-3.webp", "assets/products/bb024-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas jeans", "code": "BB025", "price": null, "image": "assets/products/bb025-1.webp", "gallery": ["assets/products/bb025-1.webp", "assets/products/bb025-2.webp", "assets/products/bb025-3.webp", "assets/products/bb025-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas khoác gió", "code": "BB026", "price": null, "image": "assets/products/bb026-1.webp", "gallery": ["assets/products/bb026-1.webp", "assets/products/bb026-2.webp", "assets/products/bb026-3.webp", "assets/products/bb026-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas khoác gió 3 màu", "code": "BB027", "price": null, "image": "assets/products/bb027-1.webp", "gallery": ["assets/products/bb027-1.webp", "assets/products/bb027-2.webp", "assets/products/bb027-3.webp", "assets/products/bb027-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas màu mè", "code": "BB028", "price": null, "image": "assets/products/bb028-1.webp", "gallery": ["assets/products/bb028-1.webp", "assets/products/bb028-2.webp", "assets/products/bb028-3.webp", "assets/products/bb028-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas mùa đông 4 màu", "code": "BB029", "price": null, "image": "assets/products/bb029-1.webp", "gallery": ["assets/products/bb029-1.webp", "assets/products/bb029-2.webp", "assets/products/bb029-3.webp", "assets/products/bb029-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo thun", "name": "Adidas ngoan hiền", "code": "BB030", "price": null, "image": "assets/products/bb030-1.webp", "gallery": ["assets/products/bb030-1.webp", "assets/products/bb030-2.webp", "assets/products/bb030-3.webp", "assets/products/bb030-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas phao 3 màu", "code": "BB031", "price": null, "image": "assets/products/bb031-1.webp", "gallery": ["assets/products/bb031-1.webp", "assets/products/bb031-2.webp", "assets/products/bb031-3.webp", "assets/products/bb031-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Quần", "name": "Adidas quần 2 màu", "code": "BB032", "price": null, "image": "assets/products/bb032-1.webp", "gallery": ["assets/products/bb032-1.webp", "assets/products/bb032-2.webp", "assets/products/bb032-3.webp", "assets/products/bb032-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Quần", "name": "Adidas quần màu da đen", "code": "BB033", "price": null, "image": "assets/products/bb033-1.webp", "gallery": ["assets/products/bb033-1.webp", "assets/products/bb033-2.webp", "assets/products/bb033-3.webp", "assets/products/bb033-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo len", "name": "Adidas sweater", "code": "BB034", "price": null, "image": "assets/products/bb034-1.webp", "gallery": ["assets/products/bb034-1.webp", "assets/products/bb034-2.webp", "assets/products/bb034-3.webp", "assets/products/bb034-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo len", "name": "Adidas sweater xanh nâu", "code": "BB035", "price": null, "image": "assets/products/bb035-1.webp", "gallery": ["assets/products/bb035-1.webp", "assets/products/bb035-2.webp", "assets/products/bb035-3.webp", "assets/products/bb035-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo sweatshirt", "name": "Adidas sweatshirt", "code": "BB036", "price": null, "image": "assets/products/bb036-1.webp", "gallery": ["assets/products/bb036-1.webp", "assets/products/bb036-2.webp", "assets/products/bb036-3.webp", "assets/products/bb036-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo thun", "name": "Adidas tay dài", "code": "BB037", "price": null, "image": "assets/products/bb037-1.webp", "gallery": ["assets/products/bb037-1.webp", "assets/products/bb037-2.webp", "assets/products/bb037-3.webp", "assets/products/bb037-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo thun", "name": "Adidas tay dài Originals", "code": "BB038", "price": null, "image": "assets/products/bb038-1.webp", "gallery": ["assets/products/bb038-1.webp", "assets/products/bb038-2.webp", "assets/products/bb038-3.webp", "assets/products/bb038-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo thun", "name": "Adidas tay dài trắng đen", "code": "BB039", "price": null, "image": "assets/products/bb039-1.webp", "gallery": ["assets/products/bb039-1.webp", "assets/products/bb039-2.webp", "assets/products/bb039-3.webp", "assets/products/bb039-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas thể dục", "code": "BB040", "price": null, "image": "assets/products/bb040-1.webp", "gallery": ["assets/products/bb040-1.webp", "assets/products/bb040-2.webp", "assets/products/bb040-3.webp", "assets/products/bb040-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo polo", "name": "Adidas trắng cam", "code": "BB041", "price": null, "image": "assets/products/bb041-1.webp", "gallery": ["assets/products/bb041-1.webp", "assets/products/bb041-2.webp", "assets/products/bb041-3.webp", "assets/products/bb041-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas trắng xanh", "code": "BB042", "price": null, "image": "assets/products/bb042-1.webp", "gallery": ["assets/products/bb042-1.webp", "assets/products/bb042-2.webp", "assets/products/bb042-3.webp", "assets/products/bb042-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas tây ban nha", "code": "BB043", "price": null, "image": "assets/products/bb043-1.webp", "gallery": ["assets/products/bb043-1.webp", "assets/products/bb043-2.webp", "assets/products/bb043-3.webp", "assets/products/bb043-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas x Balenciaga", "code": "BB044", "price": null, "image": "assets/products/bb044-1.webp", "gallery": ["assets/products/bb044-1.webp", "assets/products/bb044-2.webp", "assets/products/bb044-3.webp", "assets/products/bb044-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas áo lông", "code": "BB045", "price": null, "image": "assets/products/bb045-1.webp", "gallery": ["assets/products/bb045-1.webp", "assets/products/bb045-2.webp", "assets/products/bb045-3.webp", "assets/products/bb045-4.webp"], "status": "Đang nhận order"}, {"brand": "Adidas", "category": "Áo khoác", "name": "Adidas độc lạ", "code": "BB046", "price": null, "image": "assets/products/bb046-1.webp", "gallery": ["assets/products/bb046-1.webp", "assets/products/bb046-2.webp", "assets/products/bb046-3.webp", "assets/products/bb046-4.webp"], "status": "Đang nhận order"}, {"brand": "Burberry", "category": "Áo hoodie", "name": "Burberry hoodie", "code": "BB047", "price": null, "image": "assets/products/bb047-1.webp", "gallery": ["assets/products/bb047-1.webp", "assets/products/bb047-2.webp", "assets/products/bb047-3.webp", "assets/products/bb047-4.webp"], "status": "Đang nhận order"}, {"brand": "Carhartt", "category": "Áo khoác", "name": "Carhartt áo khoác", "code": "BB048", "price": null, "image": "assets/products/bb048-1.webp", "gallery": ["assets/products/bb048-1.webp", "assets/products/bb048-2.webp", "assets/products/bb048-3.webp", "assets/products/bb048-4.webp"], "status": "Đang nhận order"}, {"brand": "Carhartt", "category": "Áo khoác", "name": "Carhartt áo khoác", "code": "BB049", "price": null, "image": "assets/products/bb049-1.webp", "gallery": ["assets/products/bb049-1.webp", "assets/products/bb049-2.webp", "assets/products/bb049-3.webp", "assets/products/bb049-4.webp"], "status": "Đang nhận order"}, {"brand": "Carhartt", "category": "Áo khoác", "name": "Carhartt áo khoác", "code": "BB050", "price": null, "image": "assets/products/bb050-1.webp", "gallery": ["assets/products/bb050-1.webp", "assets/products/bb050-2.webp", "assets/products/bb050-3.webp", "assets/products/bb050-4.webp"], "status": "Đang nhận order"}, {"brand": "Carhartt", "category": "Áo khoác", "name": "Carhartt x Stüssy", "code": "BB051", "price": null, "image": "assets/products/bb051-1.webp", "gallery": ["assets/products/bb051-1.webp", "assets/products/bb051-2.webp", "assets/products/bb051-3.webp", "assets/products/bb051-4.webp"], "status": "Đang nhận order"}, {"brand": "Carhartt", "category": "Áo len", "name": "Carhartt sweater", "code": "BB052", "price": null, "image": "assets/products/bb052-1.webp", "gallery": ["assets/products/bb052-1.webp", "assets/products/bb052-2.webp", "assets/products/bb052-3.webp", "assets/products/bb052-4.webp"], "status": "Đang nhận order"}, {"brand": "Louis Vuitton", "category": "Áo len", "name": "Louis Vuitton áo len", "code": "BB053", "price": null, "image": "assets/products/bb053-1.webp", "gallery": ["assets/products/bb053-1.webp", "assets/products/bb053-2.webp", "assets/products/bb053-3.webp", "assets/products/bb053-4.webp"], "status": "Đang nhận order"}, {"brand": "Moncler", "category": "Áo sweatshirt", "name": "Moncler áo sweatshirt", "code": "BB054", "price": null, "image": "assets/products/bb054-1.webp", "gallery": ["assets/products/bb054-1.webp", "assets/products/bb054-2.webp", "assets/products/bb054-3.webp", "assets/products/bb054-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Quần", "name": "Ralph Lauren quần len", "code": "BB055", "price": null, "image": "assets/products/bb055-1.webp", "gallery": ["assets/products/bb055-1.webp", "assets/products/bb055-2.webp", "assets/products/bb055-3.webp", "assets/products/bb055-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo sơ mi", "name": "Ralph Lauren 3 lỗ", "code": "BB056", "price": null, "image": "assets/products/bb056-1.webp", "gallery": ["assets/products/bb056-1.webp", "assets/products/bb056-2.webp", "assets/products/bb056-3.webp", "assets/products/bb056-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren mùa hè", "code": "BB057", "price": null, "image": "assets/products/bb057-1.webp", "gallery": ["assets/products/bb057-1.webp", "assets/products/bb057-2.webp", "assets/products/bb057-3.webp", "assets/products/bb057-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren áo khoác", "code": "BB058", "price": null, "image": "assets/products/bb058-1.webp", "gallery": ["assets/products/bb058-1.webp", "assets/products/bb058-2.webp", "assets/products/bb058-3.webp", "assets/products/bb058-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren hip-hop", "code": "BB059", "price": null, "image": "assets/products/bb059-1.webp", "gallery": ["assets/products/bb059-1.webp", "assets/products/bb059-2.webp", "assets/products/bb059-3.webp", "assets/products/bb059-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren khóa kéo sơ mi", "code": "BB060", "price": null, "image": "assets/products/bb060-1.webp", "gallery": ["assets/products/bb060-1.webp", "assets/products/bb060-2.webp", "assets/products/bb060-3.webp", "assets/products/bb060-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren áo khoác", "code": "BB061", "price": null, "image": "assets/products/bb061-1.webp", "gallery": ["assets/products/bb061-1.webp", "assets/products/bb061-2.webp", "assets/products/bb061-3.webp", "assets/products/bb061-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo khoác", "name": "Ralph Lauren len cổ da", "code": "BB062", "price": null, "image": "assets/products/bb062-1.webp", "gallery": ["assets/products/bb062-1.webp", "assets/products/bb062-2.webp", "assets/products/bb062-3.webp", "assets/products/bb062-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo polo", "name": "Ralph Lauren polo nữ", "code": "BB063", "price": null, "image": "assets/products/bb063-1.webp", "gallery": ["assets/products/bb063-1.webp", "assets/products/bb063-2.webp", "assets/products/bb063-3.webp", "assets/products/bb063-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Quần", "name": "Ralph Lauren quần jean", "code": "BB064", "price": null, "image": "assets/products/bb064-1.webp", "gallery": ["assets/products/bb064-1.webp", "assets/products/bb064-2.webp", "assets/products/bb064-3.webp", "assets/products/bb064-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo sơ mi", "name": "Ralph Lauren sơ mi", "code": "BB065", "price": null, "image": "assets/products/bb065-1.webp", "gallery": ["assets/products/bb065-1.webp", "assets/products/bb065-2.webp", "assets/products/bb065-3.webp", "assets/products/bb065-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo sơ mi", "name": "Ralph Lauren sơ mi hết thời", "code": "BB066", "price": null, "image": "assets/products/bb066-1.webp", "gallery": ["assets/products/bb066-1.webp", "assets/products/bb066-2.webp", "assets/products/bb066-3.webp", "assets/products/bb066-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo sơ mi", "name": "Ralph Lauren sơ mi nam", "code": "BB067", "price": null, "image": "assets/products/bb067-1.webp", "gallery": ["assets/products/bb067-1.webp", "assets/products/bb067-2.webp", "assets/products/bb067-3.webp", "assets/products/bb067-4.webp"], "status": "Đang nhận order"}, {"brand": "Ralph Lauren", "category": "Áo len", "name": "Ralph Lauren áo len", "code": "BB068", "price": null, "image": "assets/products/bb068-1.webp", "gallery": ["assets/products/bb068-1.webp", "assets/products/bb068-2.webp", "assets/products/bb068-3.webp", "assets/products/bb068-4.webp"], "status": "Đang nhận order"}, {"brand": "Stone Island", "category": "Áo len", "name": "Stone Island len", "code": "BB069", "price": null, "image": "assets/products/bb069-1.webp", "gallery": ["assets/products/bb069-1.webp", "assets/products/bb069-2.webp", "assets/products/bb069-3.webp", "assets/products/bb069-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo hoodie", "name": "Stüssy hoodie", "code": "BB070", "price": null, "image": "assets/products/bb070-1.webp", "gallery": ["assets/products/bb070-1.webp", "assets/products/bb070-2.webp", "assets/products/bb070-3.webp", "assets/products/bb070-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo khoác", "name": "Stüssy varsity", "code": "BB071", "price": null, "image": "assets/products/bb071-1.webp", "gallery": ["assets/products/bb071-1.webp", "assets/products/bb071-2.webp", "assets/products/bb071-3.webp", "assets/products/bb071-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo khoác", "name": "Stüssy jacket 6 màu hot", "code": "BB072", "price": null, "image": "assets/products/bb072-1.webp", "gallery": ["assets/products/bb072-1.webp", "assets/products/bb072-2.webp", "assets/products/bb072-3.webp", "assets/products/bb072-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo khoác", "name": "Stüssy khoác ngoài", "code": "BB073", "price": null, "image": "assets/products/bb073-1.webp", "gallery": ["assets/products/bb073-1.webp", "assets/products/bb073-2.webp", "assets/products/bb073-3.webp", "assets/products/bb073-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo polo", "name": "Stüssy polo", "code": "BB074", "price": null, "image": "assets/products/bb074-1.webp", "gallery": ["assets/products/bb074-1.webp", "assets/products/bb074-2.webp", "assets/products/bb074-3.webp", "assets/products/bb074-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo len", "name": "Stüssy sweater", "code": "BB075", "price": null, "image": "assets/products/bb075-1.webp", "gallery": ["assets/products/bb075-1.webp", "assets/products/bb075-2.webp", "assets/products/bb075-3.webp", "assets/products/bb075-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo khoác", "name": "Stüssy denim", "code": "BB076", "price": null, "image": "assets/products/bb076-1.webp", "gallery": ["assets/products/bb076-1.webp", "assets/products/bb076-2.webp", "assets/products/bb076-3.webp", "assets/products/bb076-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo thun", "name": "Stüssy áo thun", "code": "BB077", "price": null, "image": "assets/products/bb077-1.webp", "gallery": ["assets/products/bb077-1.webp", "assets/products/bb077-2.webp", "assets/products/bb077-3.webp", "assets/products/bb077-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo thun", "name": "Stüssy Singapore", "code": "BB078", "price": null, "image": "assets/products/bb078-1.webp", "gallery": ["assets/products/bb078-1.webp", "assets/products/bb078-2.webp", "assets/products/bb078-3.webp", "assets/products/bb078-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo thun", "name": "Stüssy Street Los Angeles", "code": "BB079", "price": null, "image": "assets/products/bb079-1.webp", "gallery": ["assets/products/bb079-1.webp", "assets/products/bb079-2.webp", "assets/products/bb079-3.webp", "assets/products/bb079-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo sweatshirt", "name": "Stüssy sweatshirt có cổ", "code": "BB080", "price": null, "image": "assets/products/bb080-1.webp", "gallery": ["assets/products/bb080-1.webp", "assets/products/bb080-2.webp", "assets/products/bb080-3.webp", "assets/products/bb080-4.webp"], "status": "Đang nhận order"}, {"brand": "Stüssy", "category": "Áo sweatshirt", "name": "Stüssy sweatshirt trắng", "code": "BB081", "price": null, "image": "assets/products/bb081-1.webp", "gallery": ["assets/products/bb081-1.webp", "assets/products/bb081-2.webp", "assets/products/bb081-3.webp", "assets/products/bb081-4.webp"], "status": "Đang nhận order"}];
+const BRANDS = ["Chrome Hearts","Calvin Klein","Moncler","Ralph Lauren","Stone Island","Stüssy","Louis Vuitton","Dior","Acne Studios","Adidas","Burberry","Carhartt","Balenciaga","Yves Saint Laurent","Gucci","Prada","Fendi"];
+const CATEGORIES = ["Áo thun","Áo polo","Áo sơ mi","Áo khoác","Áo hoodie","Áo sweatshirt","Áo len","Quần","Túi nữ"];
+const SHOWROOM_BRANDS = new Set(["Chrome Hearts","Ralph Lauren","Stüssy"]);
+const SIZES = ["XS","S","M","L","XL","2XL","Chưa rõ size"];
+const PAGE_SIZE = 8;
+
+const state = { q:"", brand:"", category:"", sort:"featured", visible:PAGE_SIZE };
+let selectedBrand = BRANDS[0];
+let detail = { brand:"", category:"", size:"M", product:null };
+let lastFocus = null;
+let wishlist = loadWishlist();
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const norm = v => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").trim().toLowerCase();
+const money = v => typeof v === "number" ? v.toLocaleString("vi-VN") + "đ" : String(v || "Giá báo khi nhắn");
+const initials = name => name.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function loadWishlist(){
+  try { return JSON.parse(localStorage.getItem("bybin-wishlist") || "[]"); }
+  catch { return []; }
+}
+function saveWishlist(){
+  localStorage.setItem("bybin-wishlist", JSON.stringify(wishlist));
+  $("#wishCount").textContent = wishlist.length;
+}
+function toast(message){
+  const el = $("#toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+async function copyText(text, success){
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(success);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    toast(success);
+  }
+}
+function orderMessage(item){
+  if (item.product) {
+    const p = item.product;
+    return `Chào bybin.order, mình muốn hỏi mẫu này:\n- Thương hiệu: ${p.brand}\n- Sản phẩm: ${p.name}\n- Mã: ${p.code || "chưa rõ"}\n- Danh mục: ${p.category}\n- Size dự kiến: ${item.size || "chưa rõ"}\n- Giá hiển thị: ${money(p.price)}\nBạn kiểm tra giúp mình còn slot, giá chốt, cọc và thời gian hàng về nhé.`;
+  }
+  return `Chào bybin.order, mình muốn hỏi đợt order:\n- Thương hiệu: ${item.brand}\n- Danh mục: ${item.category || "chưa chọn"}\n- Size dự kiến: ${item.size || "chưa rõ"}\nBạn gửi giúp mình mẫu đang nhận order, giá, cọc và thời gian hàng về nhé.`;
+}
+
+/* ===== MENU ===== */
+const header = $("#siteHeader"), burger = $("#burger"), megaWrap = $("#megaWrap"), megaTrigger = $("#megaTrigger");
+function closeMobileNav(){
+  header.classList.remove("open");
+  burger.setAttribute("aria-expanded","false");
+  burger.setAttribute("aria-label","Mở menu");
+}
+function openMega(){ megaWrap.classList.add("open"); megaTrigger.setAttribute("aria-expanded","true"); }
+function closeMega(){ megaWrap.classList.remove("open"); megaTrigger.setAttribute("aria-expanded","false"); }
+burger.addEventListener("click", () => {
+  const open = header.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  if (!open) closeMega();
+});
+megaTrigger.addEventListener("click", () => {
+  megaWrap.classList.contains("open") ? closeMega() : openMega();
+});
+megaWrap.addEventListener("mouseenter", () => { if (matchMedia("(min-width:861px) and (hover:hover)").matches) openMega(); });
+megaWrap.addEventListener("mouseleave", () => { if (matchMedia("(min-width:861px) and (hover:hover)").matches) closeMega(); });
+megaWrap.addEventListener("focusin", () => { if (matchMedia("(min-width:861px)").matches) openMega(); });
+document.addEventListener("click", e => {
+  if (!header.contains(e.target)) { closeMega(); closeMobileNav(); }
+  if (!e.target.closest(".search-box")) $("#suggestions").classList.remove("open");
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("#detailModal").classList.contains("open")) closeDetail();
+  else if ($("#wishDrawer").classList.contains("open")) closeDrawer();
+  else if (megaWrap.classList.contains("open")) { closeMega(); megaTrigger.focus(); }
+  else closeMobileNav();
+});
+matchMedia("(min-width:861px)").addEventListener("change", () => { closeMega(); closeMobileNav(); });
+
+function renderMega(){
+  $("#brandGrid").innerHTML = BRANDS.map(brand => `
+    <li class="${brand === selectedBrand ? "on" : ""}">
+      <button type="button" data-mega-brand="${esc(brand)}">
+        <span translate="no">${esc(brand)}</span>
+        ${SHOWROOM_BRANDS.has(brand) ? '<span class="showroom-tag">Showroom ↗</span>' : '<span aria-hidden="true">→</span>'}
+      </button>
+    </li>`).join("");
+  $("#megaCatTitle").textContent = selectedBrand;
+  $("#megaCats").innerHTML = CATEGORIES.map(cat =>
+    `<button type="button" class="${state.brand === selectedBrand && state.category === cat ? "on" : ""}" data-mega-cat="${esc(cat)}">${esc(cat)}</button>`
+  ).join("");
+  $("#megaFeatureBrand").textContent = selectedBrand;
+  $("#megaFeatureText").textContent = SHOWROOM_BRANDS.has(selectedBrand)
+    ? `${selectedBrand} là một trong ba hãng có hướng showroom riêng trong file gốc. Bản này mở catalog lọc theo hãng để không dẫn tới trang con chưa được nạp.`
+    : `Chọn danh mục của ${selectedBrand} để lọc catalog, hoặc nhắn bybin kiểm tra mẫu đang nhận order.`;
+  $$("[data-mega-brand]").forEach(btn => {
+    const activate = () => { selectedBrand = btn.dataset.megaBrand; renderMega(); };
+    btn.addEventListener("mouseenter", activate);
+    btn.addEventListener("focus", activate);
+    btn.addEventListener("click", () => {
+      selectedBrand = btn.dataset.megaBrand;
+      setFilter({ brand:selectedBrand, category:"" });
+      closeMega(); closeMobileNav();
+      document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+    });
+  });
+  $$("[data-mega-cat]").forEach(btn => btn.addEventListener("click", () => {
+    setFilter({ brand:selectedBrand, category:btn.dataset.megaCat });
+    closeMega(); closeMobileNav();
+    document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+  }));
+}
+$("#megaAskBtn").addEventListener("click", () => openDetail({ brand:selectedBrand, category:state.category || CATEGORIES[0] }));
+
+/* ===== CATALOG ===== */
+function catalogItems(){
+  if (PRODUCTS.length) {
+    return PRODUCTS.map((p,i) => ({
+      id:`product-${p.code || i}`, product:p, brand:p.brand, category:p.category,
+      name:p.name, code:p.code, price:p.price, image:p.image, gallery:p.gallery || [p.image], status:p.status || "Đang nhận order"
+    }));
+  }
+  return BRANDS.map(brand => ({
+    id:`brand-${norm(brand).replace(/\s+/g,"-")}`, product:null, brand,
+    category:state.category || "Tất cả danh mục", name:`Order ${brand}`,
+    code:SHOWROOM_BRANDS.has(brand) ? "Showroom" : "Đầu mối order",
+    price:null, image:"", status:"81 mẫu · giá báo khi nhắn"
+  }));
+}
+function filteredItems(){
+  const q = norm(state.q);
+  let items = catalogItems().filter(item => {
+    if (state.brand && item.brand !== state.brand) return false;
+    if (PRODUCTS.length && state.category && item.category !== state.category) return false;
+    if (!q) return true;
+    const haystack = norm([item.brand,item.category,item.name,item.code,CATEGORIES.join(" ")].join(" "));
+    return q.split(/\s+/).every(word => haystack.includes(word));
+  });
+  if (state.sort === "brand-az") items.sort((a,b) => a.brand.localeCompare(b.brand,"vi"));
+  if (state.sort === "brand-za") items.sort((a,b) => b.brand.localeCompare(a.brand,"vi"));
+  if (state.sort === "showroom") items.sort((a,b) => Number(SHOWROOM_BRANDS.has(b.brand)) - Number(SHOWROOM_BRANDS.has(a.brand)));
+  return items;
+}
+function renderCatFilters(){
+  $("#catFilters").innerHTML = ["",...CATEGORIES].map(cat =>
+    `<button class="chip ${state.category === cat ? "on" : ""}" type="button" data-cat-filter="${esc(cat)}">${cat || "Tất cả"}</button>`
+  ).join("");
+  $$("[data-cat-filter]").forEach(btn => btn.addEventListener("click", () => setFilter({ category:btn.dataset.catFilter })));
+}
+function renderActiveFilters(){
+  const chips = [];
+  if (state.q) chips.push(["q",`Tìm: ${state.q}`]);
+  if (state.brand) chips.push(["brand",state.brand]);
+  if (state.category) chips.push(["category",state.category]);
+  $("#activeFilters").innerHTML = chips.map(([key,label]) =>
+    `<span class="active-chip">${esc(label)}<button type="button" data-clear-filter="${key}" aria-label="Xóa bộ lọc ${esc(label)}">×</button></span>`
+  ).join("") + (chips.length ? `<button class="chip" type="button" data-clear-filter="all">Xóa tất cả</button>` : "");
+  $$("[data-clear-filter]").forEach(btn => btn.addEventListener("click", () => {
+    const key = btn.dataset.clearFilter;
+    if (key === "all") setFilter({ q:"", brand:"", category:"" });
+    else setFilter({ [key]:"" });
+  }));
+}
+function isWished(id){ return wishlist.some(item => item.id === id); }
+function renderCatalog(){
+  renderCatFilters();
+  renderActiveFilters();
+  renderMega();
+  const items = filteredItems();
+  const shown = items.slice(0, state.visible);
+  const grid = $("#productGrid");
+  $("#resultText").innerHTML = `<strong>${items.length} ${PRODUCTS.length ? "sản phẩm" : "đầu mối order"}</strong>${state.brand ? ` · ${esc(state.brand)}` : ""}${state.category ? ` · ${esc(state.category)}` : ""}`;
+  $("#resultHint").textContent = PRODUCTS.length ? "Giá và trạng thái theo dữ liệu đã nạp" : "81 mẫu · giá báo khi nhắn · nhắn để hỏi đợt order";
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty">
+      <h3>Chưa tìm thấy đầu mối phù hợp</h3>
+      <p>Thử bỏ bớt bộ lọc, tìm không dấu, hoặc nhắn bybin thương hiệu và nhóm đồ bạn đang cần.</p>
+      <button class="btn" type="button" id="emptyClear">Xóa bộ lọc</button>
+      <a class="btn ghost" href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn bybin tìm mẫu</a>
+    </div>`;
+    $("#emptyClear").addEventListener("click", () => setFilter({ q:"", brand:"", category:"" }));
+  } else {
+    grid.innerHTML = shown.map((item,i) => {
+      const wished = isWished(item.id);
+      const cover = item.image
+        ? `<img src="${esc(item.image)}" alt="${esc(item.brand)} ${esc(item.name)}" loading="lazy" width="800" height="1000">`
+        : `<span class="badge">${SHOWROOM_BRANDS.has(item.brand) ? "Showroom" : "Order"}</span>
+           <span><span class="cover-brand" translate="no">${esc(item.brand)}</span><br><span class="cover-cat">${esc(state.category || item.category)}</span></span>`;
+      return `<article class="pcard">
+        <button class="pcover ${i % 3 === 1 && !item.image ? "light" : ""}" type="button" data-open-detail="${esc(item.id)}" aria-label="Xem chi tiết ${esc(item.brand)}">
+          ${cover}
+        </button>
+        <div class="pbody">
+          <p class="pbrand" translate="no">${esc(item.brand)}</p>
+          <h3 class="pname">${esc(item.name)}</h3>
+          <p class="pcode">${esc(item.code || "Chưa có mã")} · ${esc(state.category || item.category)}</p>
+          <p class="pstatus"><strong>${esc(item.status)}</strong></p>
+          <p class="pprice">${item.price ? money(item.price) : "Giá báo khi nhắn"}</p>
+          <div class="card-actions">
+            <button class="btn small" type="button" data-ask-item="${esc(item.id)}">Nhắn hỏi mẫu</button>
+            <button class="wish-btn" type="button" data-wish-item="${esc(item.id)}" aria-pressed="${wished}" aria-label="${wished ? "Bỏ khỏi" : "Thêm vào"} danh sách muốn order ${esc(item.brand)}">${wished ? "♥" : "♡"}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  const remaining = Math.max(0, items.length - shown.length);
+  $("#loadWrap").style.display = items.length ? "block" : "none";
+  $("#loadMoreBtn").disabled = remaining === 0;
+  $("#loadMoreBtn").textContent = remaining ? `Xem thêm ${Math.min(PAGE_SIZE,remaining)} mục` : "Đã xem hết";
+  $("#loadProgress").style.width = items.length ? `${Math.round(shown.length / items.length * 100)}%` : "0%";
+  $("#loadNote").textContent = items.length ? `Đang xem ${shown.length}/${items.length}` : "";
+  bindCardActions(items);
+  syncUrl();
+}
+function findItem(id){ return catalogItems().find(item => item.id === id); }
+function bindCardActions(){
+  $$("[data-open-detail]").forEach(btn => btn.addEventListener("click", () => {
+    const item = findItem(btn.dataset.openDetail);
+    if (item) openDetail({ brand:item.brand, category:state.category || item.category, product:item.product });
+  }));
+  $$("[data-ask-item]").forEach(btn => btn.addEventListener("click", () => {
+    const item = findItem(btn.dataset.askItem);
+    if (item) openDetail({ brand:item.brand, category:state.category || item.category, product:item.product });
+  }));
+  $$("[data-wish-item]").forEach(btn => btn.addEventListener("click", () => toggleWish(findItem(btn.dataset.wishItem))));
+}
+function setFilter(patch){
+  Object.assign(state, patch);
+  state.visible = PAGE_SIZE;
+  if (state.brand) selectedBrand = state.brand;
+  $("#searchInput").value = state.q;
+  renderCatalog();
+}
+function syncUrl(){
+  const params = new URLSearchParams();
+  if (state.q) params.set("q", state.q);
+  if (state.brand) params.set("brand", state.brand);
+  if (state.category) params.set("cat", state.category);
+  if (state.sort !== "featured") params.set("sort", state.sort);
+  const hash = params.toString() ? `#catalog?${params}` : "#catalog";
+  if (location.hash.startsWith("#catalog")) history.replaceState(null,"",hash);
+}
+function readUrl(){
+  if (!location.hash.startsWith("#catalog?")) return;
+  const params = new URLSearchParams(location.hash.split("?")[1] || "");
+  state.q = params.get("q") || "";
+  state.brand = BRANDS.includes(params.get("brand")) ? params.get("brand") : "";
+  state.category = CATEGORIES.includes(params.get("cat")) ? params.get("cat") : "";
+  state.sort = params.get("sort") || "featured";
+  if (state.brand) selectedBrand = state.brand;
+  $("#searchInput").value = state.q;
+  $("#sortSelect").value = state.sort;
+}
+$("#loadMoreBtn").addEventListener("click", () => { state.visible += PAGE_SIZE; renderCatalog(); });
+$("#sortSelect").addEventListener("change", e => { state.sort = e.target.value; state.visible = PAGE_SIZE; renderCatalog(); });
+$$("[data-hot]").forEach(btn => btn.addEventListener("click", () => {
+  const value = btn.dataset.hot;
+  if (BRANDS.includes(value)) setFilter({ brand:value, q:"" });
+  else if (CATEGORIES.includes(value)) setFilter({ category:value, q:"" });
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+}));
+$$("[data-group-cat]").forEach(btn => btn.addEventListener("click", () => {
+  setFilter({ category:btn.dataset.groupCat });
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+}));
+$$("[data-group-query]").forEach(btn => btn.addEventListener("click", () => {
+  setFilter({ q:btn.dataset.groupQuery });
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+}));
+$$("[data-hero-cat]").forEach(btn => btn.addEventListener("click", () => {
+  setFilter({ category:btn.dataset.heroCat, q:"" });
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+}));
+$$("[data-hero-brand]").forEach(btn => btn.addEventListener("click", () => {
+  setFilter({ brand:btn.dataset.heroBrand, q:"" });
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+}));
+$$("[data-nav]").forEach(link => link.addEventListener("click", () => {
+  if (link.dataset.nav === "all") setFilter({ q:"", brand:"", category:"" });
+  closeMobileNav();
+}));
+
+/* ===== SEARCH ===== */
+const searchInput = $("#searchInput"), suggestions = $("#suggestions");
+function renderSuggestions(){
+  const q = norm(searchInput.value);
+  const pool = [
+    ...BRANDS.map(name => ({ name, type:"Thương hiệu", action:() => setFilter({ brand:name, q:"" }) })),
+    ...CATEGORIES.map(name => ({ name, type:"Danh mục", action:() => setFilter({ category:name, q:"" }) }))
+  ];
+  const matches = (q ? pool.filter(item => norm(item.name).includes(q)) : pool.slice(0,6)).slice(0,7);
+  suggestions.innerHTML = matches.length
+    ? matches.map((item,i) => `<button type="button" role="option" data-suggestion="${i}"><span>${esc(item.name)}</span><small>${item.type}</small></button>`).join("")
+    : `<button type="button" data-suggestion="none"><span>Không có gợi ý khớp</span><small>Nhắn bybin tìm mẫu</small></button>`;
+  suggestions.classList.add("open");
+  $$("[data-suggestion]", suggestions).forEach(btn => btn.addEventListener("click", () => {
+    const item = matches[Number(btn.dataset.suggestion)];
+    suggestions.classList.remove("open");
+    if (item) item.action();
+    document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+  }));
+}
+searchInput.addEventListener("focus", renderSuggestions);
+searchInput.addEventListener("input", renderSuggestions);
+searchInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    suggestions.classList.remove("open");
+    setFilter({ q:searchInput.value.trim() });
+  }
+});
+$("#searchSubmit").addEventListener("click", () => {
+  suggestions.classList.remove("open");
+  setFilter({ q:searchInput.value.trim() });
+});
+$("#searchBtn").addEventListener("click", () => {
+  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+  setTimeout(() => searchInput.focus(), 450);
+});
+
+/* ===== WISHLIST / ORDER LIST ===== */
+function toggleWish(item, size = detail.size || "M"){
+  if (!item) return;
+  const existing = wishlist.findIndex(w => w.id === item.id);
+  if (existing >= 0) {
+    const [removed] = wishlist.splice(existing,1);
+    saveWishlist(); renderCatalog(); renderWishlist();
+    toast(`Đã bỏ ${removed.brand} khỏi danh sách`);
+  } else {
+    wishlist.push({ id:item.id, brand:item.brand, category:state.category || item.category, size, product:item.product || null });
+    saveWishlist(); renderCatalog(); renderWishlist();
+    toast(`Đã thêm ${item.brand} vào danh sách muốn order`);
+  }
+}
+function renderWishlist(){
+  const body = $("#wishBody");
+  if (!wishlist.length) {
+    body.innerHTML = `<div class="empty" style="border-style:solid">
+      <h3>Danh sách đang trống</h3>
+      <p>Thêm thương hiệu hoặc mẫu bạn muốn hỏi. Bybin sẽ nhận một tin nhắn gồm tất cả đầu mối, thay vì bạn phải gõ lại từng món.</p>
+      <button class="btn" type="button" id="wishBrowse">Xem catalog</button>
+    </div>`;
+    $("#wishBrowse").addEventListener("click", () => {
+      closeDrawer();
+      document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
+    });
+  } else {
+    body.innerHTML = wishlist.map((item,i) => `
+      <div class="wish-item">
+        <div class="wish-thumb">${esc(initials(item.brand))}</div>
+        <div>
+          <h3 translate="no">${esc(item.brand)}</h3>
+          <p>${esc(item.category || "Chưa chọn danh mục")} · Size ${esc(item.size || "chưa rõ")}</p>
+        </div>
+        <button class="remove-btn" type="button" data-remove-wish="${i}">Xóa</button>
+      </div>`).join("");
+    $$("[data-remove-wish]").forEach(btn => btn.addEventListener("click", () => {
+      const [removed] = wishlist.splice(Number(btn.dataset.removeWish),1);
+      saveWishlist(); renderCatalog(); renderWishlist();
+      toast(`Đã xóa ${removed.brand}. Bạn có thể thêm lại từ catalog.`);
+    }));
+  }
+  $("#copyWishBtn").disabled = !wishlist.length;
+  $("#clearWishBtn").disabled = !wishlist.length;
+}
+function openDrawer(){
+  lastFocus = document.activeElement;
+  renderWishlist();
+  $("#overlay").classList.add("open");
+  $("#wishDrawer").classList.add("open");
+  $("#wishDrawer").setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  $("#wishClose").focus();
+}
+function closeDrawer(){
+  $("#overlay").classList.remove("open");
+  $("#wishDrawer").classList.remove("open");
+  $("#wishDrawer").setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+  if (lastFocus) lastFocus.focus();
+}
+$("#wishBtn").addEventListener("click", openDrawer);
+$("#mobileWishBtn").addEventListener("click", openDrawer);
+$("#wishClose").addEventListener("click", closeDrawer);
+$("#overlay").addEventListener("click", closeDrawer);
+$("#clearWishBtn").addEventListener("click", () => {
+  wishlist = [];
+  saveWishlist(); renderCatalog(); renderWishlist();
+  toast("Đã xóa danh sách muốn order");
+});
+$("#copyWishBtn").addEventListener("click", () => {
+  const text = "Chào bybin.order, mình muốn hỏi các đầu mối này:\n" +
+    wishlist.map((item,i) => `${i+1}. ${item.brand} · ${item.category || "chưa chọn danh mục"} · Size ${item.size || "chưa rõ"}`).join("\n") +
+    "\nBạn gửi giúp mình mẫu đang nhận order, giá, cọc và thời gian hàng về nhé.";
+  copyText(text, "Đã sao chép danh sách để nhắn bybin");
+});
+
+/* ===== DETAIL MODAL ===== */
+function openDetail({ brand, category = "", product = null }){
+  lastFocus = document.activeElement;
+  detail = { brand, category: CATEGORIES.includes(category) ? category : CATEGORIES[0], size:"M", product };
+  renderDetail();
+  $("#detailModal").classList.add("open");
+  $("#detailModal").setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  $("#detailClose").focus();
+}
+function closeDetail(){
+  $("#detailModal").classList.remove("open");
+  $("#detailModal").setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+  if (lastFocus) lastFocus.focus();
+}
+function renderDetail(){
+  const p = detail.product;
+  $("#detailBadge").textContent = p ? (p.status || "Đang nhận order") : (SHOWROOM_BRANDS.has(detail.brand) ? "Showroom" : "Đầu mối order");
+  $("#detailCoverBrand").textContent = detail.brand;
+  $("#detailCoverCat").textContent = detail.category;
+  $("#detailBrand").textContent = detail.brand;
+  $("#detailTitle").textContent = p ? p.name : `Order ${detail.brand}`;
+  $("#detailMeta").textContent = p
+    ? `${p.code || "Chưa có mã"} · ${money(p.price)} · ${p.status || "Đang nhận order"}`
+    : "Chọn size dự kiến, bybin sẽ kiểm tra giá, cọc và thời gian hàng về trong tin nhắn.";
+  $("#detailCats").innerHTML = CATEGORIES.map(cat =>
+    `<button class="size-btn" type="button" data-detail-cat="${esc(cat)}" aria-pressed="${detail.category === cat}">${esc(cat)}</button>`
+  ).join("");
+  $("#detailSizes").innerHTML = SIZES.map(size =>
+    `<button class="size-btn" type="button" data-detail-size="${esc(size)}" aria-pressed="${detail.size === size}">${esc(size)}</button>`
+  ).join("");
+  const gallery = p?.gallery?.length ? p.gallery : (p?.image ? [p.image] : []);
+  const cover = $("#detailCover"), mainImg = $("#detailImage");
+  if (gallery.length) {
+    cover.classList.add("has-image");
+    mainImg.hidden = false;
+    mainImg.src = gallery[0];
+    mainImg.alt = `${detail.brand} ${p.name}`;
+  } else {
+    cover.classList.remove("has-image");
+    mainImg.hidden = true;
+    mainImg.removeAttribute("src");
+  }
+  $("#detailThumbs").innerHTML = gallery.map((src,i) =>
+    `<button class="thumb-btn" type="button" data-thumb="${esc(src)}" aria-pressed="${i===0}" aria-label="Xem ảnh ${i+1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`
+  ).join("");
+  $$("[data-thumb]").forEach(btn => btn.addEventListener("click", () => {
+    mainImg.src = btn.dataset.thumb;
+    $$("[data-thumb]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  }));
+  $("#detailMessage").textContent = orderMessage(detail);
+  const id = p ? `product-${p.code || p.name}` : `brand-${norm(detail.brand).replace(/\s+/g,"-")}`;
+  $("#detailWishBtn").textContent = isWished(id) ? "Bỏ khỏi danh sách" : "Thêm vào danh sách";
+  $$("[data-detail-cat]").forEach(btn => btn.addEventListener("click", () => { detail.category = btn.dataset.detailCat; renderDetail(); }));
+  $$("[data-detail-size]").forEach(btn => btn.addEventListener("click", () => { detail.size = btn.dataset.detailSize; renderDetail(); }));
+}
+$("#detailClose").addEventListener("click", closeDetail);
+$("#detailModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeDetail(); });
+$("#detailCopyBtn").addEventListener("click", () => copyText(orderMessage(detail), "Đã sao chép tin nhắn mẫu"));
+$("#detailWishBtn").addEventListener("click", () => {
+  const item = detail.product
+    ? { id:`product-${detail.product.code || detail.product.name}`, brand:detail.brand, category:detail.category, product:detail.product }
+    : { id:`brand-${norm(detail.brand).replace(/\s+/g,"-")}`, brand:detail.brand, category:detail.category, product:null };
+  toggleWish(item, detail.size);
+  renderDetail();
+});
+
+/* ===== FAQ + REVEAL + INIT ===== */
+$$("details").forEach(d => d.addEventListener("toggle", () => {
+  if (d.open) $$("details").forEach(o => { if (o !== d) o.open = false; });
+}));
+const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("in"); });
+}, { threshold:.12 }) : null;
+$$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+$("#year").textContent = new Date().getFullYear();
+readUrl();
+saveWishlist();
+renderCatalog();
+renderWishlist();
+</script>
+</body>
+</html>
