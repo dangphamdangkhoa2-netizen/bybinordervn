@@ -817,7 +817,7 @@ html{scroll-behavior:smooth}
             <span>Đang được hỏi nhiều</span>
             <button class="chip" type="button" data-hero-cat="Áo hoodie">Áo hoodie</button>
             <button class="chip" type="button" data-hero-cat="Áo thun">Áo thun</button>
-            <button class="chip" type="button" data-hero-cat="Túi nữ">Túi nữ</button>
+            <button class="chip" type="button" data-bag-page>Túi nữ</button>
             <button class="chip" type="button" data-hero-brand="Chrome Hearts">Chrome Hearts</button>
           </div>
           <div class="hero-usp" aria-label="Thông tin nhanh">
@@ -838,9 +838,9 @@ html{scroll-behavior:smooth}
             <span class="tile-kicker">Danh mục</span>
             <span><span class="tile-title">Áo hoodie</span><br><span class="tile-meta">Form rộng, dễ phối</span><br><span class="tile-go">Lọc ngay →</span></span>
           </button>
-          <button class="hero-tile small" type="button" data-hero-cat="Túi nữ">
+          <button class="hero-tile small" type="button" data-bag-page>
             <span class="tile-kicker">Danh mục</span>
-            <span><span class="tile-title">Túi nữ</span><br><span class="tile-meta">Tote, đeo chéo, balo mini</span><br><span class="tile-go">Lọc ngay →</span></span>
+            <span><span class="tile-title">Túi nữ</span><br><span class="tile-meta">Tote, đeo chéo, balo mini</span><br><span class="tile-go">Xem trang túi →</span></span>
           </button>
         </div>
       </div>
@@ -853,7 +853,7 @@ html{scroll-behavior:smooth}
         <button type="button" data-hero-cat="Áo sweatshirt">Áo sweatshirt</button>
         <button type="button" data-hero-cat="Áo sơ mi">Áo sơ mi</button>
         <button type="button" data-hero-cat="Áo len">Áo len</button>
-        <button type="button" data-hero-cat="Túi nữ">Túi nữ</button>
+        <button type="button" data-bag-page>Túi nữ</button>
       </div>
       <div class="word" aria-hidden="true"><span class="word-echo">bybin.order</span><span class="word-base">bybin<span class="word-dot">.</span>order</span><span class="word-fill">bybin.order</span><span class="glass"></span></div>
     </div>
@@ -887,7 +887,7 @@ html{scroll-behavior:smooth}
           <button class="chip" type="button" data-hot="Chrome Hearts">Chrome Hearts</button>
           <button class="chip" type="button" data-hot="Áo hoodie">Áo hoodie</button>
           <button class="chip" type="button" data-hot="Stüssy">Stüssy</button>
-          <button class="chip" type="button" data-hot="Túi nữ">Túi nữ</button>
+          <button class="chip" type="button" data-bag-page>Túi nữ</button>
         </div>
         <div class="filter-grid">
           <div>
@@ -954,7 +954,7 @@ html{scroll-behavior:smooth}
           <div><h3>Giày dép</h3><ul><li>Sneaker đế dày</li><li>Giày thể thao</li><li>Boots, loafer</li><li>Sandal, dép quai</li></ul></div>
           <span class="go">Nhắn hỏi giày dép →</span>
         </button>
-        <button class="tile" type="button" data-group-cat="Túi nữ">
+        <button class="tile" type="button" data-bag-page>
           <div><h3>Túi xách</h3><ul><li>Tote bag đi học</li><li>Túi đeo chéo</li><li>Balo mini</li><li>Phụ kiện, ví</li></ul></div>
           <span class="go">Xem túi nữ →</span>
         </button>
@@ -1218,11 +1218,7 @@ function renderMega(){
     });
   });
 }
-$("#megaBagBtn").addEventListener("click", () => {
-  setFilter({ brand:"", category:"Túi nữ" });
-  closeMega(); closeMobileNav();
-  document.querySelector("#catalog").scrollIntoView({ behavior:"smooth" });
-});
+$("#megaBagBtn").addEventListener("click", () => { window.location.href = "tui.html"; });
 
 /* ===== CATALOG ===== */
 function catalogItems(){
@@ -1619,5 +1615,6 @@ renderWishlist();
   }
 })();
 </script>
+<script>document.querySelectorAll("[data-bag-page]").forEach(function(b){b.addEventListener("click",function(){window.location.href="tui.html";});});</script>
 </body>
 </html>
