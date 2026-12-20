@@ -81,6 +81,13 @@ footer .logo{color:#111}
 .order-btn{margin-top:12px;width:100%;padding:11px;border-radius:999px;border:2px solid #111;background:#111;color:#fff;font-family:inherit;font-weight:800;cursor:pointer}
 @media(max-width:1000px){.bag-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.bag-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Parallax only: ink clouds and mountains drift slower than hero content */
+.hero{position:relative;background:#fff}
+.hero::before{content:"";position:absolute;inset:-12% 0;background:url("assets/ink-mountain.webp") right -140px bottom -40px/520px auto no-repeat,url("assets/ink-cloud.webp") left -150px top -60px/440px auto no-repeat;opacity:.16;transform:translateY(var(--parallax,0px));pointer-events:none}
+.hero-in{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.hero::before{transform:none}}
 </style>
 </head>
 <body>
@@ -95,7 +102,7 @@ footer .logo{color:#111}
 <h1>Túi nữ</h1>
 <p class="lead">37 mẫu túi đang sale, giá hiển thị rõ trên từng mẫu. Chọn mẫu bạn thích, sao chép tin nhắn order rồi gửi qua Instagram/Facebook để chốt cùng bybin.order.</p>
 <div class="cta">
-<a class="btn solid" href="#catalog-tui">Xem 31 mẫu sale</a>
+<a class="btn solid" href="#catalog-tui">Xem 37 mẫu sale</a>
 <a class="btn" href="index.html#catalog">Về catalog chính</a>
 </div>
 </div>
@@ -143,7 +150,7 @@ footer .logo{color:#111}
 </div></section>
 <section id="nhom-tui">
 <h2>Chọn kiểu túi bạn muốn order</h2>
-<p class="sub">Chưa thấy mẫu ưng ý trong 31 mẫu trên? Gửi ảnh mẫu hoặc tên thương hiệu bạn thích qua Instagram/Facebook, bybin.order kiểm tra và báo giá cho bạn.</p>
+<p class="sub">Chưa thấy mẫu ưng ý trong 37 mẫu trên? Gửi ảnh mẫu hoặc tên thương hiệu bạn thích qua Instagram/Facebook, bybin.order kiểm tra và báo giá cho bạn.</p>
 <div class="grid">
 <article class="card"><p class="num">01</p><h3>Túi tote</h3><p>Đựng laptop, sách vở, đồ đi học đi làm. Form mềm hoặc cứng, quai đeo vai.</p><a href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn order tote →</a></article>
 <article class="card"><p class="num">02</p><h3>Đeo chéo</h3><p>Nhỏ gọn đi chơi, đi cà phê. Dây xích, dây da hoặc dây vải thể thao.</p><a href="https://www.instagram.com/bybin.order" target="_blank" rel="noopener">Nhắn order đeo chéo →</a></article>
@@ -184,6 +191,20 @@ document.querySelectorAll('.order-btn').forEach(function(btn){
     setTimeout(function(){btn.textContent='Sao chép tin nhắn order';},2600);
   });
 });
+</script>
+
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var hero=document.querySelector('.hero');var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(function(){
+      if(hero)hero.style.setProperty('--parallax',(window.scrollY*0.16)+'px');
+      ticking=false;
+    });}
+  },{passive:true});
+})();
 </script>
 </body>
 </html>

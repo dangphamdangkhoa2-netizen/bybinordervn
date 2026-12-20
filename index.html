@@ -1616,5 +1616,19 @@ renderWishlist();
 })();
 </script>
 <script>document.querySelectorAll("[data-bag-page]").forEach(function(b){b.addEventListener("click",function(){window.location.href="tui.html";});});</script>
+
+
+<script>
+(function(){
+  var tile=document.querySelector('.hero-tile');
+  if(!tile)return;
+  var link=document.createElement('a');
+  link.href='dior.html';
+  link.setAttribute('aria-label','Mở hành lang xem mẫu');
+  link.style.cssText='position:absolute;inset:0;z-index:5;display:block;cursor:pointer';
+  tile.style.position='relative';
+  tile.appendChild(link);
+})();
+</script>
 </body>
 </html>
