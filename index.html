@@ -757,6 +757,50 @@ html{scroll-behavior:smooth}
 /* Larger header wordmark */
 .logo{font-size:1.55rem;letter-spacing:-.02em}
 @media (max-width:760px){.logo{font-size:1.2rem}}
+
+/* Homepage ink fixes 2026-12-20 */
+#loi-ich,#cach-order{color:#111}
+#loi-ich h2,#loi-ich h3,#loi-ich p,#loi-ich li,#cach-order h2,#cach-order h3,#cach-order p,#cach-order li{color:#111!important}
+#loi-ich{background-image:url("assets/ink-bamboo.webp")!important;background-size:340px auto!important;background-position:right -30px top 18%!important}
+#nhom-chinh{background-image:url("assets/ink-peony.webp"),url("assets/ink-mountain.webp"),url("assets/ink-mountain-flip.webp")!important;background-size:300px auto,440px auto,440px auto!important;background-position:right -90px top 28%,right -150px top -120px,right -150px bottom -120px!important}
+#cach-order{background-image:url("assets/ink-kiku.webp")!important;background-size:260px auto!important;background-position:right -110px top 46%!important}
+@media(max-width:760px){
+#loi-ich{background-size:300px auto!important;background-position:right -24px top 14%!important}
+#nhom-chinh{background-size:240px auto,360px auto,360px auto!important;background-position:right -80px top 30%,right -130px top -100px,right -130px bottom -100px!important}
+#cach-order{background-size:220px auto!important;background-position:right -100px top 48%!important}
+}
+
+/* CTA white text, lotus left corner */
+section.cta{color:#fff}
+section.cta h2,section.cta p{color:#fff!important}
+section.cta{background-image:url("assets/ink-lotus.webp"),linear-gradient(135deg,#262626,#050505 72%)!important;background-repeat:no-repeat!important;background-size:320px auto,auto!important;background-position:left -90px bottom -80px,0 0!important}
+
+/* FAQ cloud clear of heading */
+#faq{background-image:url("assets/ink-cloud.webp"),url("assets/ink-momiji.webp")!important;background-size:300px auto,280px auto!important;background-position:left -210px top -150px,right -90px top 34%!important}
+@media(max-width:760px){#faq{background-size:240px auto,220px auto!important;background-position:left -170px top -120px,right -80px top 34%!important}}
+
+/* Remove mountains, keep peony */
+#nhom-chinh{background-image:url("assets/ink-peony.webp")!important;background-size:300px auto!important;background-position:right -90px top 28%!important}
+@media(max-width:760px){#nhom-chinh{background-size:240px auto!important;background-position:right -80px top 30%!important}}
+
+/* Drifting cloud left to right, behind catalog content */
+#catalog{position:relative;overflow:hidden;background-image:url("assets/ink-sakura.webp"),url("assets/ink-rock.webp")!important;background-size:300px auto,340px auto!important;background-position:left -90px top 30%,left -140px bottom -170px!important}
+#catalog::before{content:"";position:absolute;top:-70px;left:0;width:440px;height:380px;background:url("assets/ink-cloud.webp") center/contain no-repeat;opacity:.9;pointer-events:none;animation:cloudDrift 26s linear infinite;z-index:0}
+#catalog>*{position:relative;z-index:1}
+@keyframes cloudDrift{from{transform:translateX(-460px)}to{transform:translateX(110vw)}}
+@media(prefers-reduced-motion:reduce){#catalog::before{animation:none;transform:translateX(-300px)}}
+
+/* Remove bamboo from benefits */
+#loi-ich{background-image:none!important}
+
+/* Sakura branch growing in */
+#catalog{background-image:url("assets/ink-rock.webp")!important;background-size:340px auto!important;background-position:left -140px bottom -170px!important}
+#catalog::after{content:"";position:absolute;left:-70px;top:22%;width:340px;height:300px;background:url("assets/ink-sakura.webp") center/contain no-repeat;pointer-events:none;z-index:0;transform-origin:left center;animation:sakuraGrow 7s cubic-bezier(.22,1,.36,1) infinite alternate}
+@keyframes sakuraGrow{0%{clip-path:inset(0 100% 0 0);transform:scale(.82) rotate(-3deg);opacity:.35}55%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);transform:scale(1.04) rotate(1.5deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){#catalog::after{animation:none;clip-path:none}}
+
+/* Catalog count text black */
+#catalog .sub,#resultHint{color:#111!important}
 </style>
 </head>
 <body>
@@ -868,7 +912,7 @@ html{scroll-behavior:smooth}
       <div class="section-head reveal">
         <div>
           <h2 id="catalogTitle">Catalog order</h2>
-          <p class="sub">81 mẫu ảnh thật đã được sắp xếp theo thương hiệu và kiểu áo. Bấm vào mẫu để xem thêm ảnh, chọn size và sao chép tin nhắn kèm mã sản phẩm.</p>
+          
         </div>
         <a class="btn ghost" href="#cach-order">Xem cách order</a>
       </div>
@@ -908,8 +952,8 @@ html{scroll-behavior:smooth}
       </div>
 
       <div class="result-meta">
-        <p id="resultText" aria-live="polite"><strong>17 đầu mối order</strong></p>
-        <p id="resultHint">81 mẫu · giá báo khi nhắn</p>
+        <p id="resultText" aria-live="polite"></p>
+        <p id="resultHint"></p>
       </div>
       <div class="pgrid" id="productGrid"></div>
       <div class="load-wrap" id="loadWrap">
@@ -1277,8 +1321,8 @@ function renderCatalog(){
   const items = filteredItems();
   const shown = items.slice(0, state.visible);
   const grid = $("#productGrid");
-  $("#resultText").innerHTML = `<strong>${items.length} ${PRODUCTS.length ? "sản phẩm" : "đầu mối order"}</strong>${state.brand ? ` · ${esc(state.brand)}` : ""}${state.category ? ` · ${esc(state.category)}` : ""}`;
-  $("#resultHint").textContent = PRODUCTS.length ? "Giá và trạng thái theo dữ liệu đã nạp" : "81 mẫu · giá báo khi nhắn · nhắn để hỏi đợt order";
+  $("#resultText").innerHTML = "";
+  $("#resultHint").textContent = "";
   if (!items.length) {
     grid.innerHTML = `<div class="empty">
       <h3>Chưa tìm thấy đầu mối phù hợp</h3>
@@ -1623,7 +1667,7 @@ renderWishlist();
   var tile=document.querySelector('.hero-tile');
   if(!tile)return;
   var link=document.createElement('a');
-  link.href='dior.html';
+  link.href='hanhlang.html';
   link.setAttribute('aria-label','Mở hành lang xem mẫu');
   link.style.cssText='position:absolute;inset:0;z-index:5;display:block;cursor:pointer';
   tile.style.position='relative';
